@@ -4,10 +4,12 @@ const cors = require("cors");
 const connectDB = require("./config/connectDB");
 const taskRoutes = require("./src/routes/taskRoutes");
 const app = express();
+const authRoutes = require("./src/routes/authRoutes");
 
 // Middleware
 app.use(cors());
 app.use(express.json());
+app.use("/api/auth", authRoutes);
 
 // Routes
 app.use("/api/tasks", taskRoutes);
